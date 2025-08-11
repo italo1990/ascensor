@@ -1,0 +1,89 @@
+$total-floors: 5;
+$shaft-height-per-floor: 100px; // Altura visual de un piso
+$transition-time-per-floor: 2s; // 2 segundos por piso
+
+.elevator-shaft {
+  width: 150px;
+  //height: $shaft-height-per-floor * $total-floors; // Altura total del hueco
+  height: 300px;
+  border: 2px solid #333;
+  background-color: #f0f0f0;
+  position: relative;
+  overflow: hidden; // Esconde el ascensor cuando está fuera de vista
+  margin: 20px auto;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.elevator-cabin {
+  width: 100%;
+  height: $shaft-height-per-floor; // Altura de la cabina es igual a la de un piso
+  background-color: #666;
+  position: absolute;
+  bottom: 0; // Empieza en el piso 1 (abajo del todo)
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2em;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+
+  // Animación del movimiento del ascensor
+  //transition: transform 1s ease-in-out; // Duración de la transición del movimiento
+  transition: transform $transition-time-per-floor ease-in-out;
+}
+
+.cabin-content {
+  position: absolute;
+  z-index: 2; // Para que el texto esté por encima de las puertas
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%; // Cada puerta ocupa la mitad
+  height: 100%;
+  background-color: #444;
+  border: 1px solid #222;
+  transition: transform 0.8s ease-in-out; // Animación de apertura/cierre de puertas
+  z-index: 1; // Para que estén por debajo del texto
+}
+
+.left-door {
+  left: 0;
+  transform-origin: left center;
+  &.open {
+    transform: translateX(-100%); // Se mueve hacia afuera de la cabina
+  }
+}
+
+.right-door {
+  right: 0;
+  transform-origin: right center;
+  &.open {
+    transform: translateX(100%); // Se mueve hacia afuera de la cabina
+  }
+}
+
+.cabin-buttons {
+  bottom: 10px;
+  display: flex;
+  gap: 5px;
+  
+  button {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    color: #333;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+}

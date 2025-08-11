@@ -1,0 +1,29 @@
+.control-panel-card {
+  width: 250px;
+  margin: 20px auto;
+  text-align: center;
+
+  .floor-buttons {
+    display: flex;
+    flex-direction: column; // Botones apilados verticalmente
+    gap: 10px; // Espacio entre botones
+    margin-top: 15px;
+
+    button {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 1.1em;
+    }
+  }
+}
+
+.elevators-container{
+  display: flex;
+  justify-content: space-between;
+}
+
+.control-panel{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

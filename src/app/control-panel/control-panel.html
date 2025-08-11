@@ -1,0 +1,25 @@
+<div class="container" *ngIf="elevatorStatus$ | async as elevators">
+  <h1>Simulador de Ascensores en NestJS y Angular</h1>
+  
+  <div class="control-panel">
+    <h2>Solicitar piso:</h2>
+    <div class="floor-controls">
+      <div *ngFor="let floor of floors" class="floor-button-group">
+        Piso {{ floor }}
+        <button *ngIf="floor < 5" (click)="requestFloor(floor, 'up')">
+          ▲
+        </button>
+        <button *ngIf="floor > 1" (click)="requestFloor(floor, 'down')">
+          ▼
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="elevators-container">
+    <app-elevator-cabin
+      *ngFor="let elevator of elevators"
+      [elevatorStatus]="elevator"
+    ></app-elevator-cabin>
+  </div>
+</div>

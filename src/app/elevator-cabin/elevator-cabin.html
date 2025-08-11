@@ -1,0 +1,26 @@
+<!-- <div class="elevator-shaft">
+      <div class="elevator-cabin" [style.transform]="'translateY(' + getCabinPosition() + ')'">
+        <div class="door left-door" [class.open]="areDoorsOpen"></div>
+        <div class="door right-door" [class.open]="areDoorsOpen"></div>
+        <div class="cabin-content">
+          Piso: {{ currentFloor }}
+        </div>
+      </div>
+    </div> -->
+
+<div class="elevator-shaft">
+  <div class="elevator-cabin" [style.transform]="'translateY(' + getCabinPosition() + ')'">
+    <div class="door left-door" [class.open]="areDoorsOpen"></div>
+    <div class="door right-door" [class.open]="areDoorsOpen"></div>
+    <div class="cabin-content">
+      Piso: {{ elevatorStatus.currentFloor }}
+      
+    </div>
+  </div>
+</div>
+
+<div class="cabin-buttons">
+  <button *ngFor="let floor of floors" (click)="selectFloor(floor)">
+    {{ floor }}
+  </button>
+</div>
