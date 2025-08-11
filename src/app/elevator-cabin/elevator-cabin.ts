@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ElevatorService } from '../elevator';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { ElevatorApiService } from '../services/elevator-api.service';
 
 @Component({
   selector: 'app-elevator-cabin',
@@ -29,20 +29,7 @@ currentFloor: number = 1;
     5: '-200%'  // Piso 5 arriba
   };
 
-  constructor(private elevatorService: ElevatorService,private http: HttpClient) { }
-
-  ngOnInit(): void {
-    /*this.subscriptions.add(
-      this.elevatorService.currentFloor$.subscribe(floor => {
-        this.currentFloor = floor;
-      })
-    );
-    this.subscriptions.add(
-      this.elevatorService.areDoorsOpen$.subscribe(isOpen => {
-        this.areDoorsOpen = isOpen;
-      })
-    );*/
-  }
+  constructor(private elevatorApiService: ElevatorApiService) { }
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
@@ -62,10 +49,7 @@ currentFloor: number = 1;
     }
 
     console.log(`Elevator ${this.elevatorStatus.id} - Requesting floor: ${floor}`);
-    this.http.post('http://localhost:3000/elevator/select-floor', {
-        elevatorId: this.elevatorStatus.id,
-        floor: floor
-      })
+    this.elevatorApiService.selectFloorInElevator(this.elevatorStatus.id, floor)
       .subscribe({
         next: (response) => console.log('Request sent successfully:', response),
         error: (error) => console.error('Error sending request:', error)
